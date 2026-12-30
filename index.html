@@ -1,13 +1,136 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sheetmend · Sales workspace</title><link rel="stylesheet" href="style.css"></head>
-<body><header><a class="brand" href="index.html"><span class="mark" aria-hidden="true">▦</span> Sheetmend</a><span class="local">● &nbsp; Local workspace</span></header>
-<main><section class="intro"><div class="eyebrow">SALES DATA CLEANER</div><h1>A cleaner sales sheet.</h1><p>Review duplicate sales, inconsistent dates, and missing prices before exporting a clean copy.</p></section>
-<section id="intake" class="panel"><div class="icon" aria-hidden="true">⇧</div><h2>Import a spreadsheet</h2><p>Drop a CSV or Excel file here, or choose one from your device.</p><label class="primary file">Choose file<input id="file" type="file" accept=".csv,.xlsx"></label><button id="sample" class="secondary">Try sample data ↗</button><small>CSV or XLSX · Up to 5 MB · Processed in your browser</small></section>
-<p id="status" role="status"></p>
-<section id="workspace" hidden><div class="toolbar"><div><div class="eyebrow">CURRENT SHEET</div><h2 id="filename"></h2></div><button id="reset" class="secondary">Start over</button></div>
-<div class="metrics"><div><strong id="rows"></strong>Sales rows</div><div><strong id="issues"></strong>Review items</div><div><strong id="approved"></strong>Approved changes</div></div>
-<h2>Review changes</h2><p>Check each change you want to apply. Enter missing values from your records.</p><div id="review"></div>
-<div class="toolbar"><h2>Export preview</h2><span id="previewCount"></span></div><div class="scroll"><table id="preview"></table></div>
-<div class="actions"><button id="export" class="primary">Download clean Excel file ↓</button><button id="log" class="secondary">Download change log ↓</button></div></section>
-</main><footer>Sheetmend <span>Open source · <a href="LICENSE">MIT License</a></span></footer>
-<script src="vendor/exceljs.min.js"></script><script src="core.js"></script><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sheetmend · Choose a workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Sheetmend home">
+      <span class="mark" aria-hidden="true"><i></i></span>Sheetmend
+    </a>
+    <span class="local"><span class="lock" aria-hidden="true"></span>Files stay on your device</span>
+  </header>
+  <main>
+    <section id="home">
+      <h1 tabindex="-1">What are you working with?</h1>
+      <nav class="choices" aria-label="Choose a workspace">
+        <a class="choice sheets" href="#spreadsheets">
+          <div class="art" aria-hidden="true">
+            <div class="papers">
+              <div class="page"><div class="grid"></div></div>
+              <div class="chart"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="caption">
+            <h2>Spreadsheets</h2><span class="arrow" aria-hidden="true"></span>
+            <p>Find duplicates, fix dates, and fill in missing prices in CSV and Excel files.</p>
+          </div>
+        </a>
+        <a class="choice pdf" href="#pdfs">
+          <div class="art" aria-hidden="true">
+            <div class="papers">
+              <div class="page"><div class="lines"></div></div>
+              <div class="stamp">PDF</div>
+            </div>
+          </div>
+          <div class="caption">
+            <h2>PDFs</h2><span class="arrow" aria-hidden="true"></span>
+            <p>Merge documents, reorder or rotate pages, and extract the pages you need.</p>
+          </div>
+        </a>
+      </nav>
+    </section>
+    <section id="spreadsheets" class="sheets tool" hidden>
+      <a class="back" href="#home">← &nbsp; Change workspace</a>
+      <h1 tabindex="-1">Spreadsheet cleaner</h1>
+      <section id="intake" class="panel">
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <h2>Drop a spreadsheet here</h2>
+        <p>CSV or XLSX · Up to 5 MB</p>
+        <div class="actions">
+          <label class="primary file">Choose file<input id="file" type="file" accept=".csv,.xlsx"></label>
+          <button id="sample" class="secondary">Try sample data</button>
+        </div>
+      </section>
+      <p id="status" role="status"></p>
+      <section id="workspace" hidden>
+        <div class="toolbar">
+          <h2 id="filename"></h2>
+          <button id="reset" class="secondary">Start over</button>
+        </div>
+        <div class="metrics">
+          <div><strong id="rows"></strong>Sales rows</div>
+          <div><strong id="issues"></strong>Review items</div>
+          <div><strong id="approved"></strong>Approved changes</div>
+        </div>
+        <h2>Review changes</h2>
+        <p>Check each change you want to apply. Enter missing values from your records.</p>
+        <div id="review"></div>
+        <div class="toolbar"><h2>Export preview</h2><span id="previewCount"></span></div>
+        <div class="scroll"><table id="preview"></table></div>
+        <div class="actions">
+          <button id="export" class="primary">Download clean Excel file ↓</button>
+          <button id="log" class="secondary">Download change log ↓</button>
+        </div>
+      </section>
+    </section>
+    <section id="pdfs" class="pdf tool" hidden>
+      <a class="back" href="#home">← &nbsp; Change workspace</a>
+      <h1 tabindex="-1">PDF organizer</h1>
+      <section id="upload" class="panel">
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <h2>Drop one or more PDFs here</h2>
+        <p>Standard PDFs · Up to 25 MB and 300 pages total</p>
+        <div class="actions">
+          <label class="primary file">Choose PDFs<input id="files" type="file" accept="application/pdf,.pdf" multiple></label>
+          <button class="secondary" id="pdf-sample">Try sample documents</button>
+        </div>
+      </section>
+      <p id="pdf-status" role="status"></p>
+      <section id="editor" hidden>
+        <div class="toolbar">
+          <h2>Arrange pages</h2>
+          <button id="clear" class="secondary">Start over</button>
+        </div>
+        <p>Check pages to include them. Use the arrows to change their order.</p>
+        <div id="pages"></div>
+        <div class="toolbar">
+          <strong id="count" aria-live="polite"></strong>
+          <div class="actions">
+            <button class="secondary" id="pdf-preview">Preview PDF</button>
+            <button class="primary" id="save">Download PDF ↓</button>
+          </div>
+        </div>
+        <iframe id="viewer" title="Preview of selected PDF pages" hidden></iframe>
+      </section>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 Sheetmend</span>
+    <a href="LICENSE" target="_blank" rel="noopener">MIT License</a>
+    <a href="https://github.com/ahmedameen91/sheetmend" target="_blank" rel="noopener">GitHub ↗</a>
+  </footer>
+  <script src="vendor/exceljs.min.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="pdf.js"></script>
+  <script>
+    // Keep both editors mounted so switching workspaces preserves pending edits.
+    function showWorkspace() {
+      const views = document.querySelectorAll("main > section");
+      const selected = Array.from(views).find(view => view.id === location.hash.slice(1)) || views[0];
+      for (const view of views) view.hidden = view !== selected;
+      const heading = selected.querySelector("h1");
+      document.title = "Sheetmend · " + (selected.id === "home" ? "Choose a workspace" : heading.textContent);
+      heading.focus({preventScroll:true});
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", showWorkspace);
+    showWorkspace();
+  </script>
+</body>
+</html>

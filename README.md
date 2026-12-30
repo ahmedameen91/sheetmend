@@ -1,10 +1,14 @@
 # Sheetmend
 
-An offline sales-spreadsheet cleaner. Import a CSV or single-sheet XLSX, review suggested changes, and download a fresh Excel workbook and a separate Excel change log. Your file stays in the browser.
+An offline spreadsheet cleaner and PDF organizer. Choose **Spreadsheets** or **PDFs** when you open the app. Use **Change workspace** to switch tools while keeping edits in the current tab. Reloading clears both workspaces.
+
+## Spreadsheet workspace
+
+Import a CSV or single-sheet XLSX, review suggested changes, and download a fresh Excel workbook and a separate Excel change log. Your file stays in the browser.
 
 ## Try it
 
-Open **index.html** in a modern desktop browser and click **Try sample data**. No install, server, account, or network connection is required. To host it, serve this directory as static files.
+Open **index.html** in a modern browser, choose **Spreadsheets**, and click **Try sample data**. No install, server, account, or network connection is required. To host it, serve this directory as static files.
 
 In the sample, row 4 repeats row 3. Check **Duplicate row** on row 4, and approve the date change on row 3. The preview drops from six sales to five and changes the surviving date from 15/12/2026 to 2026-12-15. Download the change log to see the original row numbers and the two applied changes.
 
@@ -22,3 +26,9 @@ Use a header row with unique, nonempty names. Import up to 5 MB, 100 columns and
 ## Source and license
 
 The interface lives in index.html, app.js and style.css. Parsing and review logic lives in core.js. The sample.csv file contains fictional sales. Sheetmend is released under the [MIT License](LICENSE). Excel support uses the bundled ExcelJS 4.4.0 browser distribution; its notices are included in vendor/.
+
+## PDF workspace
+
+Choose **PDFs** on the home screen or open **pdf.html** locally. Add one or more PDFs, choose the pages to include, change their order, rotate them, then preview and download a new document. Try sample documents for a three-page example. Processing runs offline with the bundled MIT-licensed pdf-lib 1.17.1.
+
+Designed for ordinary document pages. Encrypted documents and interactive forms are unsupported. Page-based export does not preserve document-level bookmarks, attachments, or digital signatures.
